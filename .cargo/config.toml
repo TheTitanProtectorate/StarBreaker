@@ -1,0 +1,13 @@
+# Trusted offline build (see trusted-build/README.md).
+#
+# Every crates.io dependency resolves from vendor/, which is committed to this
+# branch, and cargo is forbidden from using the network. Regenerate or verify
+# vendor/ with trusted-build/vendor.sh.
+[source.crates-io]
+replace-with = "vendored-sources"
+
+[source.vendored-sources]
+directory = "vendor"
+
+[net]
+offline = true

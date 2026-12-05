@@ -1,0 +1,21 @@
+# cargo-deny configuration for the trusted CLI build.
+# Scope: what the `starbreaker` CLI compiles on Linux, without dev-dependencies.
+#
+#   cargo deny --manifest-path cli/Cargo.toml --config trusted-build/deny.toml \
+#       check advisories sources bans
+[graph]
+targets = ["x86_64-unknown-linux-gnu"]
+exclude-dev = true
+
+[advisories]
+yanked = "deny"
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]
+allow-git = []
+
+[bans]
+multiple-versions = "warn"
+wildcards = "warn"
