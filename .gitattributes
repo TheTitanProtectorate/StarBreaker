@@ -1,0 +1,3 @@
+# Vendored crates must stay byte-identical to their crates.io release: cargo
+# checks every file against the SHA-256 in .cargo-checksum.json.
+/vendor/** -text
