@@ -60,7 +60,7 @@ Results:
   a Blender struct-layout table that is copied into `.blend` output as data.
 
 **The compiled binary.** I built the CLI from this branch with an empty cargo
-cache and no network interface. Its dynamic imports contain no `socket`,
+cache and no network interface, natively and in a `rust:1-bookworm` container. Its dynamic imports contain no `socket`,
 `connect`, `send`, `recv`, `getaddrinfo`, `fork`, `exec*`, `posix_spawn`,
 `system` or `dlopen`. The only URLs in the binary are clap's issue-tracker
 link and XML and XMP namespace constants. (It does import the generic `syscall`
@@ -108,8 +108,12 @@ absolute name was written to that absolute path. The same pattern in
 `dcb extract` was read, not exercised. Exploiting it needs a malicious archive;
 the real `Data.p4k` and `Game2.dcb` come from the game's publisher. In the
 container the process can only write to the data directory and a tmpfs, so the
-worst case is overwriting files in that data directory. A fix is to reject any
-entry whose path has a `..`, root or drive-prefix component.
+worst case is overwriting files in that data directory. I checked this by
+running the crafted archive in a container with those settings: writes aimed
+at `/etc`, the game-install mount and the binary itself failed with "Read-only
+file system", and a `../..` entry landed elsewhere inside the data directory.
+A fix is to reject any entry whose path has a `..`, root or drive-prefix
+component.
 
 **2. Resource exhaustion and panics on malformed input.** The parsers size
 buffers from fields in the file (`archive.rs` lines 204, 459, 603 and the
